@@ -1,0 +1,3 @@
+resources:
+- bases/restoretest.timourhomelab.org_restoretests.yaml
+# +kubebuilder:scaffold:crdkustomizeresource

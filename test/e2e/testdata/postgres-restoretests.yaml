@@ -1,0 +1,18 @@
+apiVersion: restoretest.timourhomelab.org/v1alpha1
+kind: RestoreTest
+metadata:
+  name: good
+spec:
+  cluster: source
+  database: shop
+  query: SELECT count(*) FROM orders
+  maxBackupAge: 1h # fails too if the age cannot be read
+---
+apiVersion: restoretest.timourhomelab.org/v1alpha1
+kind: RestoreTest
+metadata:
+  name: bad
+spec:
+  cluster: source
+  database: shop
+  query: SELECT count(*) FROM orders WHERE id > 100

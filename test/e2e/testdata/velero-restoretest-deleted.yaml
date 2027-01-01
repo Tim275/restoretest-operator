@@ -1,0 +1,7 @@
+apiVersion: restoretest.timourhomelab.org/v1alpha1
+kind: RestoreTest
+metadata:
+  name: deleted
+  namespace: velero
+spec:
+  veleroSchedule: nightly

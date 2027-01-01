@@ -1,0 +1,31 @@
+image:
+  tag: v1.18.5
+initContainers:
+  - name: velero-plugin-for-aws
+    image: velero/velero-plugin-for-aws:v1.14.4
+    volumeMounts:
+      - name: plugins
+        mountPath: /target
+credentials:
+  existingSecret: velero
+configuration:
+  features: EnableCSI
+  backupStorageLocation:
+    - name: default
+      provider: aws
+      bucket: velero
+      default: true
+      config:
+        region: us-east-1
+        s3ForcePathStyle: "true"
+        s3Url: https://object-store.default.svc:9000
+        insecureSkipTLSVerify: "true"
+snapshotsEnabled: false
+deployNodeAgent: true
+nodeAgent:
+  extraArgs: [--node-agent-configmap=velero-node-agent]
+configMaps:
+  node-agent:
+    data:
+      config.json: '{"restorePVC": {"ignoreDelayBinding": true}}'
+upgradeCRDs: false

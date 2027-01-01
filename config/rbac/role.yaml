@@ -1,0 +1,129 @@
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: manager-role
+rules:
+- apiGroups:
+  - ""
+  resources:
+  - namespaces
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+- apiGroups:
+  - ""
+  resources:
+  - persistentvolumeclaims
+  verbs:
+  - list
+- apiGroups:
+  - ""
+  resources:
+  - persistentvolumes
+  verbs:
+  - list
+  - patch
+- apiGroups:
+  - ""
+  resources:
+  - pods
+  - pods/exec
+  verbs:
+  - create
+  - get
+- apiGroups:
+  - k8s.mariadb.com
+  resources:
+  - mariadbs
+  verbs:
+  - create
+  - delete
+  - get
+- apiGroups:
+  - k8s.mariadb.com
+  resources:
+  - physicalbackups
+  verbs:
+  - get
+- apiGroups:
+  - k8s.mariadb.com
+  - postgresql.cnpg.io
+  resources:
+  - databases
+  verbs:
+  - list
+- apiGroups:
+  - networking.k8s.io
+  resources:
+  - networkpolicies
+  verbs:
+  - create
+  - get
+- apiGroups:
+  - postgresql.cnpg.io
+  resources:
+  - clusters
+  verbs:
+  - create
+  - delete
+  - get
+- apiGroups:
+  - restoretest.timourhomelab.org
+  resources:
+  - restoretests
+  verbs:
+  - get
+  - list
+  - patch
+  - watch
+- apiGroups:
+  - restoretest.timourhomelab.org
+  resources:
+  - restoretests/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - restoretest.timourhomelab.org
+  resources:
+  - restoretests/status
+  verbs:
+  - get
+  - update
+- apiGroups:
+  - storage.k8s.io
+  resources:
+  - storageclasses
+  verbs:
+  - get
+- apiGroups:
+  - velero.io
+  resources:
+  - backups
+  - datauploads
+  - podvolumebackups
+  verbs:
+  - list
+- apiGroups:
+  - velero.io
+  resources:
+  - datadownloads
+  verbs:
+  - list
+  - patch
+- apiGroups:
+  - velero.io
+  resources:
+  - restores
+  verbs:
+  - create
+  - delete
+  - get
+- apiGroups:
+  - velero.io
+  resources:
+  - schedules
+  verbs:
+  - get

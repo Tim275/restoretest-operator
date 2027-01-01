@@ -1,0 +1,8 @@
+apiVersion: restoretest.timourhomelab.org/v1alpha1
+kind: RestoreTest
+metadata:
+  name: mariadb
+  namespace: mariadb
+spec:
+  physicalBackup: mariadb-backup
+  schedule: "0 5 * * *"

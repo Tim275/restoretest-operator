@@ -1,0 +1,33 @@
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: store
+spec:
+  configuration:
+    destinationPath: s3://backups/
+    endpointURL: https://object-store:9000
+    endpointCA:
+      name: object-store-tls
+      key: tls.crt
+    s3Credentials:
+      accessKeyId:
+        name: object-store
+        key: ACCESS_KEY_ID
+      secretAccessKey:
+        name: object-store
+        key: ACCESS_SECRET_KEY
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: source
+spec:
+  instances: 1
+  storage:
+    size: 1Gi
+    storageClass: standard
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: store

@@ -1,0 +1,15 @@
+resources:
+- service_account.yaml
+- role.yaml
+- role_binding.yaml
+- pods_only_in_scratch_namespaces.yaml
+- leader_election_role.yaml
+- leader_election_role_binding.yaml
+# who may read the metrics
+- metrics_auth_role.yaml
+- metrics_auth_role_binding.yaml
+- metrics_reader_role.yaml
+# for the users of the cluster, the operator does not need them
+- restoretest_admin_role.yaml
+- restoretest_editor_role.yaml
+- restoretest_viewer_role.yaml

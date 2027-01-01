@@ -1,0 +1,6 @@
+## Append samples of your project ##
+resources:
+- restoretest_v1alpha1_restoretest.yaml
+- restoretest_v1alpha1_restoretest_mariadb.yaml
+- restoretest_v1alpha1_restoretest_velero.yaml
+# +kubebuilder:scaffold:manifestskustomizesamples

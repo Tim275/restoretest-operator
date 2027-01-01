@@ -1,0 +1,16 @@
+apiVersion: restoretest.timourhomelab.org/v1alpha1
+kind: RestoreTest
+metadata:
+  name: mariadb-healthy
+spec:
+  physicalBackup: healthy
+  database: shop-eu
+  query: SELECT count(*) FROM `order items`
+  maxBackupAge: 1h # fails too if the age cannot be read
+---
+apiVersion: restoretest.timourhomelab.org/v1alpha1
+kind: RestoreTest
+metadata:
+  name: mariadb-corrupt
+spec:
+  physicalBackup: corrupt

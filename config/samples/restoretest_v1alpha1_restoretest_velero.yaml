@@ -1,0 +1,15 @@
+apiVersion: restoretest.timourhomelab.org/v1alpha1
+kind: RestoreTest
+metadata:
+  name: volumes
+  namespace: velero
+spec:
+  veleroSchedule: volumes-daily
+  maxBackupAge: 26h
+  volumeChecks:
+    - namespace: wiki
+      claim: data
+      image: docker.io/keinos/sqlite3:3.55.0
+      command: [sh, -c, "sqlite3 /data/wiki.db 'PRAGMA integrity_check' | grep -x ok"]
+      runAsUser: 1000
+  schedule: "0 6 * * *"

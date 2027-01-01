@@ -1,0 +1,33 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  labels:
+    app.kubernetes.io/name: restoretest-operator
+    app.kubernetes.io/managed-by: kustomize
+  name: controller-manager-rules
+  namespace: system
+spec:
+  groups:
+    - name: restoretest
+      rules:
+        - alert: RestoreTestFailed
+          expr: restoretest_passed == 0
+          labels:
+            severity: critical
+          annotations:
+            summary: Backup of {{ $labels.exported_namespace }}/{{ $labels.name }} failed its restore test
+        # for daily tests
+        - alert: RestoreTestStale
+          expr: time() - restoretest_last_success_timestamp_seconds > 36 * 3600
+          for: 1h
+          labels:
+            severity: critical
+          annotations:
+            summary: No passed restore test of {{ $labels.name }} for 36 hours
+        - alert: RestoreTestMetricsMissing
+          expr: absent(restoretest_last_success_timestamp_seconds)
+          for: 1h
+          labels:
+            severity: critical
+          annotations:
+            summary: The restoretest-operator reports no tests

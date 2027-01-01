@@ -1,0 +1,11 @@
+# what the schedule would create at night
+apiVersion: velero.io/v1
+kind: Backup
+metadata:
+  name: nightly-1
+  namespace: velero
+  labels:
+    velero.io/schedule-name: nightly
+spec:
+  includedNamespaces: [wiki]
+  snapshotMoveData: true

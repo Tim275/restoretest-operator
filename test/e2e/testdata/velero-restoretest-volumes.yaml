@@ -1,0 +1,28 @@
+apiVersion: restoretest.timourhomelab.org/v1alpha1
+kind: RestoreTest
+metadata:
+  name: volumes
+  namespace: velero
+spec:
+  veleroSchedule: nightly
+  maxBackupAge: 1h # fails too if the age cannot be read
+  volumeChecks:
+    - namespace: wiki
+      claim: data
+      image: docker.io/library/busybox:1.37
+      command: [sh, -c, 'test "$(wc -c < /data/pages)" -eq 1000000']
+      runAsUser: 0
+---
+apiVersion: restoretest.timourhomelab.org/v1alpha1
+kind: RestoreTest
+metadata:
+  name: content
+  namespace: velero
+spec:
+  veleroSchedule: nightly
+  volumeChecks:
+    - namespace: wiki
+      claim: data
+      image: docker.io/library/busybox:1.37
+      command: [sh, -c, "grep -q title /data/pages || { echo no title in /data/pages; exit 3; }"]
+      runAsUser: 1000

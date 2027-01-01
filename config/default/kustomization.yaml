@@ -1,0 +1,13 @@
+namespace: restoretest-operator-system
+# must match the namespace
+namePrefix: restoretest-operator-
+
+resources:
+- ../crd
+- ../rbac
+- ../manager
+- metrics_service.yaml
+# needs the Prometheus operator
+#- ../prometheus
+# only namespaces with the label "metrics: enabled" reach the metrics
+#- ../network-policy

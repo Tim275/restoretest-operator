@@ -1,0 +1,66 @@
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: retained
+provisioner: hostpath.csi.k8s.io
+reclaimPolicy: Retain
+volumeBindingMode: WaitForFirstConsumer
+---
+apiVersion: snapshot.storage.k8s.io/v1
+kind: VolumeSnapshotClass
+metadata:
+  name: velero
+  labels:
+    velero.io/csi-volumesnapshot-class: "true"
+driver: hostpath.csi.k8s.io
+deletionPolicy: Delete
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: wiki
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: data
+  namespace: wiki
+spec:
+  storageClassName: retained
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 100Mi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: wiki
+  namespace: wiki
+spec:
+  containers:
+    - name: wiki
+      image: docker.io/library/busybox:1.37
+      command: [sh, -c, "head -c 1000000 /dev/urandom > /data/pages && sync && touch /tmp/ready && exec sleep infinity"]
+      readinessProbe:
+        exec:
+          command: [cat, /tmp/ready]
+      volumeMounts:
+        - name: data
+          mountPath: /data
+  volumes:
+    - name: data
+      persistentVolumeClaim:
+        claimName: data
+---
+apiVersion: velero.io/v1
+kind: Schedule
+metadata:
+  name: nightly
+  namespace: velero
+spec:
+  paused: true
+  schedule: "0 3 * * *"
+  template:
+    includedNamespaces: [wiki]
+    snapshotMoveData: true
